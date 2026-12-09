@@ -79,25 +79,29 @@ andal membedakan salinan mana milik proyek mana.
 
 | Field | Isi | Status |
 |-------|-----|--------|
-| Nama proyek | <isi> | [OPEN] |
-| Ringkasan satu kalimat | <isi> | [OPEN] |
-| Mode Source-Based Remaking | Redesign total / Modifikasi source / Model baru berdasar source / kombinasi | [OPEN] |
-| Source acuan (nama, lokasi, versi/commit) | <isi> | [OPEN] |
-| Bentuk source | kode / dokumen / spesifikasi / biner / lainnya | [OPEN] |
-| Hak & lisensi source | <status & batasan; dicatat, bukan dinilai> | [OPEN] |
-| Dipertahankan dari source (fidelity) | <isi> | [OPEN] |
-| Sengaja diubah/dibuang (divergence) | <isi> | [OPEN] |
-| Bentuk & platform output | <isi> | [OPEN] |
-| Peran repo di Project Knowledge | <repo kerja = ...; repo/berkas source = ...> | [OPEN] |
-| Pemilik keputusan | <isi> | [OPEN] |
+| Nama proyek | osuplayer-slopped (nama kerja dari pemilik) | [DECIDED] |
+| Ringkasan satu kalimat | Modifikasi osu!player: mekanisme pemutar musik osu dipertahankan, UI didesain ulang total (sederhana, jelas, mudah diakses, cepat, lengkap, tanpa menu/fitur yang tidak diperlukan), fitur online dibuang, ditambah fitur QoL yang tidak ada di original | [ASSUMPTION] rumusan AI dari penjelasan pemilik |
+| Mode Source-Based Remaking | Kombinasi: Modifikasi source (internal, seperlunya) + Redesign total (UI) | [DECIDED] |
+| Source acuan (nama, lokasi, versi/commit) | osu!player upstream (URL di kode: `github.com/osu-player/osuplayer`; owner lama `Founntain/osuplayer`), berada di repo yang sama dengan repo kerja. Pin commit/tag baseline belum tercatat (T-006) | [OPEN] nama terisi, pin belum |
+| Bentuk source | Kode (C#/.NET 8, Avalonia 11, ReactiveUI, Realm, ManagedBass) | [ASSUMPTION] dari observasi file |
+| Hak & lisensi source | MIT © 2023 Founntain (`LICENSE`). Model di `LazerModels` membawa header MIT © ppy Pty Ltd. Original memanggil server online upstream (`osuplayer.founntain.dev`) yang punya `ProfileTOS.md`; turunan membuang fitur online sehingga server itu tidak dipakai. Dicatat, tidak dinilai | [ASSUMPTION] terbatas pada file yang terbaca |
+| Dipertahankan dari source (fidelity) | Mekanisme osu!player sebagai pemutar musik osu: pembacaan `osu!.db`/`client.realm`, pemutaran, playlist, shuffle, dsb., diubah hanya seperlunya. Fitur online yang berkaitan langsung dengan mekanisme itu: lihat OI-001. Rincian per fitur belum dipetakan | [OPEN] |
+| Sengaja diubah/dibuang (divergence) | (a) UI didesain ulang total. (b) Seluruh fitur online dibuang (lapisan API upstream: user/profil, XP, statistik, activity, badge, event, status online, party), kecuali yang berkaitan langsung dengan mekanisme pemutar musik osu. (c) Menu/fitur lain yang tidak diperlukan dan fitur QoL baru: belum ditentukan | (a),(b) [DECIDED]; (c) [OPEN] |
+| Bentuk & platform output | Aplikasi desktop Avalonia/.NET 8, Windows-first, kode tetap lintas platform | [ASSUMPTION] |
+| Peran repo di Project Knowledge | Satu repo: root = repo kerja turunan osu!player. `SBR-Component/` di dalamnya = lingkungan Development AI (docs, kelak source-map dan tooling). Project Knowledge = salinan parsial hasil sync manual | [DECIDED] |
+| Pemilik keputusan | Pemilik proyek (satu orang) | [ASSUMPTION] |
 
 ## Overrides Register
 
 | ID | Bagian instruksi default | Perilaku untuk proyek ini | Rationale | Status | Sejak |
 |----|--------------------------|---------------------------|-----------|--------|-------|
-| _(belum ada override — default berlaku penuh)_ | | | | | |
+| OV-001 | Constraint teknis "Target Windows Desktop" | Windows-first: satu-satunya platform yang diuji dan dioptimalkan. Kode tidak sengaja diputus dari lintas platform. API khusus Windows ditaruh di balik interface | Windows-only tidak mengurangi pekerjaan, dan source asli sudah lintas platform | [ASSUMPTION] | 2026-12-09 |
 
 ## Changelog
 
 - 2026-12-08: Dokumen dibuat sebagai bagian template — memisahkan kekhasan
   proyek dari meta-instruksi lintas proyek.
+- 2026-12-09: Project Profile diisi dari penjelasan pemilik: nama, mode,
+  peran repo, platform, dan keputusan membuang fitur online (dengan
+  pengecualian yang dirinci di OI-001). Registrasi OV-001. Field pin baseline,
+  fidelity, dan sebagian divergence tetap [OPEN].
