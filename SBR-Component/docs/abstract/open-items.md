@@ -11,7 +11,8 @@ dianggap `[DECIDED]` sebagai struktur pencatatan:
 
 | ID | Deskripsi | Alasan Ditunda | Muncul Sejak | Perlu Dibahas Sebelum | Status |
 |----|-----------|-----------------|--------------|------------------------|--------|
-| OI-001 | Status fitur online "abu-abu": Discord Rich Presence, scrobbling Last.fm, pengecek update GitHub + `OsuPlayer.Updater`, cover dari `assets.ppy.sh` (di kode terbaca hanya dipakai Discord), dan daftar kontributor GitHub (`GitHub.GetContributers`). Apakah termasuk pengecualian "berkaitan langsung dengan mekanisme pemutar musik osu"? | Menunggu keputusan pemilik; tidak diputuskan AI | 2026-12-09 | T-007 dan T-008 | Open |
+| OI-001 | Status fitur online "abu-abu" (Discord, Last.fm, update + Updater, cover `assets.ppy.sh`, kontributor GitHub): apakah termasuk pengecualian "berkaitan langsung dengan mekanisme pemutar musik osu"? | Menunggu keputusan pemilik | 2026-12-09 | T-007 dan T-008 | Resolved — Discord dipertahankan, cover dan update dipertahankan sebagai asumsi (lihat `application-requirements.md` butir 6–8). Sisa dipindah ke OI-002 |
+| OI-002 | (a) Last.fm: pemilik belum yakin; asumsi sementara tidak masuk lingkup UI awal, kode tidak disentuh. (b) Daftar kontributor GitHub (`GitHub.GetContributers`, memakai repo upstream hardcoded): belum dibahas. (c) Konfirmasi asumsi butir 7 (cover diambil dari server ppy, bukan file lokal) dan butir 8 (update diarahkan ke repo pemilik, butuh repo publik) | Menunggu keputusan/konfirmasi pemilik | 2026-12-09 | T-007 dan T-010 | Open |
 
 ## Rationale
 
@@ -39,5 +40,6 @@ punya kontinuitas memori otomatis.
   tabel dikosongkan; Rationale digeneralisasi (versi asal menyebut "kedua
   item" dan sudah basi).
 - 2026-12-09: Registrasi OI-001.
-- 2026-12-09: OI-001 diperluas dengan daftar kontributor GitHub
-  (`GetContributers`), temuan dari analisis cara kerja kasus abu-abu.
+- 2026-12-09: OI-001 diperluas dengan daftar kontributor GitHub.
+- 2026-12-09: OI-001 Resolved; sisa (Last.fm, kontributor, konfirmasi
+  asumsi) dipindah ke OI-002.
