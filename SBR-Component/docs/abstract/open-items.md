@@ -11,7 +11,7 @@ dianggap `[DECIDED]` sebagai struktur pencatatan:
 
 | ID | Deskripsi | Alasan Ditunda | Muncul Sejak | Perlu Dibahas Sebelum | Status |
 |----|-----------|-----------------|--------------|------------------------|--------|
-| _(belum ada item)_ | | | | | |
+| OI-001 | Status fitur online "abu-abu": Discord Rich Presence, scrobbling Last.fm, pengecek update GitHub + `OsuPlayer.Updater`, cover dari `assets.ppy.sh` (di kode terbaca hanya dipakai Discord), dan daftar kontributor GitHub (`GitHub.GetContributers`). Apakah termasuk pengecualian "berkaitan langsung dengan mekanisme pemutar musik osu"? | Menunggu keputusan pemilik; tidak diputuskan AI | 2026-12-09 | T-007 dan T-008 | Open |
 
 ## Rationale
 
@@ -38,3 +38,6 @@ punya kontinuitas memori otomatis.
 - 2026-12-08: Diturunkan dari open-items proyek asal (dibuat 2026-07-20),
   tabel dikosongkan; Rationale digeneralisasi (versi asal menyebut "kedua
   item" dan sudah basi).
+- 2026-12-09: Registrasi OI-001.
+- 2026-12-09: OI-001 diperluas dengan daftar kontributor GitHub
+  (`GetContributers`), temuan dari analisis cara kerja kasus abu-abu.
