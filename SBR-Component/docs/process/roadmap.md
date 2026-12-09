@@ -185,7 +185,14 @@ sesi.
 
 | ID | Deskripsi | Modul Terkait | Prioritas | Depends On | Terkait | Status | Catatan Terkini | Diusulkan Sejak | Update Terakhir |
 |----|-----------|----------------|-----------|------------|---------|--------|------------------|--------------------|--------------------|
-| _(belum ada task — daftarkan sesuai Decisions poin 7)_ | | | | | | | | | |
+| T-001 | Isi Project Profile di `additional_instructions.md` | docs/abstract | High | | | In Progress | Draft sudah diterapkan pemilik 2026-12-09. Sisa: pin baseline (T-006), fidelity/divergence rinci (T-007), konfirmasi ringkasan dan pemilik keputusan | 2026-12-09 | 2026-12-09 |
+| T-002 | Ratifikasi 5 butir baseline di `architecture-principles.md` | docs/abstract | High | T-001 | | Not Started | Butir 2 sudah dilanggar original (Core memakai Avalonia). Ajukan fork, jangan ratifikasi apa adanya. Pembuangan lapisan online mengubah gambaran kopling, jadi bahas bersama T-008 | 2026-12-09 | 2026-12-09 |
+| T-003 | Putuskan bentuk Source Map | docs/abstract | High | | | Not Started | Pemilik condong ke C. Tinggal pilih C1 (Roslyn, tool di `SBR-Component/tools/`) atau C2 (skrip regex) | 2026-12-09 | 2026-12-09 |
+| T-004 | Sync ulang file yang belum terbaca: `meta-instructions.md`, `protocol-test-suite.md`, `TEMPLATE-SETUP.md`, proyek `OsuPlayer` (app), `OsuPlayer.IO`, `OsuPlayer.NativeLibs` | Project Knowledge | Medium | | | Not Started | Tidak disimpulkan "tidak ada", hanya belum terbaca | 2026-12-09 | 2026-12-09 |
+| T-005 | Bangun Source Map level L0 (graf proyek) dan L1 (overview per modul) | source-map | Medium | T-003, T-004 | | Not Started | | 2026-12-09 | 2026-12-09 |
+| T-006 | Catat pin baseline: hash commit atau tag original sebelum modifikasi | docs/abstract | Medium | | T-001 | Not Started | Butuh pemilik menjalankan `git log -1 --format=%H` dan paste hasilnya | 2026-12-09 | 2026-12-09 |
+| T-007 | Inventaris fitur/view lalu tabel keep/drop/rework untuk `application-requirements.md` | docs/abstract | High | T-004, OI-001 | | Not Started | Fitur online sudah diputuskan dibuang (butir 1). Sisa: fitur non-online dan klasifikasi OI-001 | 2026-12-09 | 2026-12-09 |
+| T-008 | Petakan jejak lapisan online dan rencana pencabutannya (termasuk paket `OsuPlayer.Api.Data`, test terkait), lalu ajukan fork cara pencabutan | architecture | High | T-004, OI-001 | T-007 | Not Started | `DiscordService` menyimpan `IProfileManagerService` via `Locator` tapi tidak memakainya di file terbaca, jadi koplingnya kemungkinan bisa dicabut tanpa mengubah perilaku (verifikasi di app). View/ViewModel belum terbaca | 2026-12-09 | 2026-12-09 |
 
 ## Changelog
 
@@ -193,3 +200,7 @@ sesi.
   2026-07-20) dan dinetralkan. Mekanisme (Decisions, Rationale, Rejected
   Alternatives) tidak diubah; rujukan contoh spesifik proyek asal diganti
   frasa generik, Backlog dikosongkan.
+- 2026-12-09: T-001 diperbarui, registrasi T-006, T-007, T-008; penyesuaian
+  catatan T-002.
+- 2026-12-09: Catatan T-001 (draft diterapkan) dan T-008 (temuan kopling
+  `DiscordService`) diperbarui.
